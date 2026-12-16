@@ -1,19 +1,15 @@
 import { defineConfig } from 'astro/config';
-import react from '@astrojs/react';
-import tailwind from '@astrojs/tailwind';
-import node from '@astrojs/node';
-import vue from '@astrojs/vue';
-import mdx from '@astrojs/mdx';
+import tailwindcss from '@tailwindcss/vite';
 
 // https://astro.build/config
 export default defineConfig({
   site: 'https://jonichrishannon-eng.github.io',
   base: '/JonathanHannon',
-  integrations: [react(), tailwind(), mdx(), vue({ jsx: true })],
-
+  vite: {
+    plugins: [tailwindcss()],
+  },
   image: {
-    service: {
-      entrypoint: 'astro/assets/services/noop'
-    }
-  }
+    // Uses Sharp for responsive WebP/AVIF build-time optimization
+    responsiveStyles: true,
+  },
 });

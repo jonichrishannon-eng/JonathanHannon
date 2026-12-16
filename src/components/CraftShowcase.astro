@@ -1,0 +1,150 @@
+---
+import { capabilities, selectedWork } from '../data/work';
+---
+
+<section
+  id="craft"
+  class="relative w-full py-24 sm:py-32 px-5 sm:px-8 lg:px-12"
+>
+  <div class="max-w-7xl mx-auto">
+    <!-- Section Header -->
+    <div
+      data-reveal
+      class="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-10 border-b border-ink/10"
+    >
+      <div class="space-y-3">
+        <p class="font-mono text-xs uppercase tracking-[0.22em] text-gold">
+          01 / Craft &amp; Capabilities
+        </p>
+        <h2 class="font-display text-3xl sm:text-5xl lg:text-6xl font-semibold tracking-[-0.03em] leading-[1.02] text-ink">
+          Built like software,{' '}
+          <span class="font-serif italic font-normal text-gold-bright">felt</span>{' '}like art.
+        </h2>
+      </div>
+      <p class="text-sm sm:text-base text-ash max-w-md leading-relaxed">
+        Every interface I build is engineered from first principles for speed,
+        visual restraint, and effortless responsiveness from ultrawide monitors
+        down to everyday smartphones.
+      </p>
+    </div>
+
+    <!-- 4-Column Architectural Capabilities Grid -->
+    <div
+      data-stagger-group
+      class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 border-b border-ink/10 divide-y md:divide-y-0 md:divide-x divide-ink/10"
+    >
+      {capabilities.map((cap) => (
+        <article
+          data-stagger-item
+          class="py-8 md:py-10 md:px-6 lg:first:pl-0 lg:last:pr-0 flex flex-col justify-between gap-6 group hover:bg-surface/40 transition-colors duration-300"
+        >
+          <div class="space-y-4">
+            <div class="flex items-center justify-between font-mono text-[11px] uppercase tracking-[0.2em]">
+              <span class="text-muted">{cap.index}</span>
+              <span class="text-gold">{cap.metric}</span>
+            </div>
+
+            <h3 class="font-display text-xl font-semibold tracking-[-0.02em] text-ink group-hover:text-gold-bright transition-colors duration-250">
+              {cap.title}
+            </h3>
+
+            <p class="text-sm text-ash leading-relaxed">
+              {cap.description}
+            </p>
+          </div>
+
+          <ul class="flex flex-wrap gap-1.5 pt-2" aria-label={`${cap.title} technologies`}>
+            {cap.stack.map((tech) => (
+              <li class="font-mono text-[10px] uppercase tracking-[0.14em] text-ash/90 px-2.5 py-1 rounded border border-ink/10 bg-surface/80">
+                {tech}
+              </li>
+            ))}
+          </ul>
+        </article>
+      ))}
+    </div>
+
+    <!-- Selected Public Work Index -->
+    <div class="mt-20 sm:mt-24">
+      <div
+        data-reveal
+        class="flex flex-wrap items-baseline justify-between gap-4 mb-8"
+      >
+        <div class="flex items-baseline gap-3">
+          <span class="font-mono text-xs uppercase tracking-[0.2em] text-gold">
+            Selected Work
+          </span>
+          <span class="text-ink/20">/</span>
+          <span class="font-mono text-xs uppercase tracking-[0.18em] text-muted">
+            Public Repositories
+          </span>
+        </div>
+        <a
+          href="https://github.com/jonichrishannon-eng?tab=repositories"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="font-mono text-xs uppercase tracking-[0.16em] text-ash hover:text-gold-bright transition-colors inline-flex items-center gap-1.5"
+        >
+          <span>View all on GitHub</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+
+      <div
+        data-stagger-group
+        class="border-t border-ink/10 divide-y divide-ink/10"
+      >
+        {selectedWork.map((project) => (
+          <a
+            href={project.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-stagger-item
+            class="group py-6 sm:py-7 px-3 -mx-3 rounded-xl grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-6 items-center hover:bg-surface/65 transition-colors duration-250"
+          >
+            <div class="lg:col-span-4 flex items-baseline gap-4">
+              <span class="font-mono text-xs text-muted group-hover:text-gold transition-colors">
+                {project.index}
+              </span>
+              <div>
+                <div class="flex items-center gap-2.5 flex-wrap">
+                  <h3 class="font-display text-xl sm:text-2xl font-semibold tracking-[-0.02em] text-ink group-hover:text-gold-bright transition-colors">
+                    {project.name}
+                  </h3>
+                  {project.highlight && (
+                    <span class="font-mono text-[10px] uppercase tracking-[0.16em] text-gold border border-gold/30 bg-gold/10 px-2 py-0.5 rounded">
+                      {project.highlight}
+                    </span>
+                  )}
+                </div>
+                <p class="font-mono text-[11px] uppercase tracking-[0.16em] text-muted mt-1">
+                  {project.category}
+                </p>
+              </div>
+            </div>
+
+            <p class="lg:col-span-5 text-sm text-ash leading-relaxed">
+              {project.summary}
+            </p>
+
+            <div class="lg:col-span-3 flex items-center justify-between lg:justify-end gap-4">
+              <div class="flex flex-wrap gap-1.5">
+                {project.stack.map((tag) => (
+                  <span class="font-mono text-[10px] uppercase tracking-[0.14em] text-ash/80 px-2 py-0.5 rounded border border-ink/10">
+                    {tag}
+                  </span>
+                ))}
+              </div>
+              <span
+                aria-hidden="true"
+                class="font-mono text-base text-muted group-hover:text-gold-bright group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all"
+              >
+                ↗
+              </span>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,189 @@
+---
+import { inventions } from '../data/inventions';
+import { parseStylizedText } from '../utils/stylizeText';
+---
+
+<section
+  id="inventions"
+  class="relative w-full py-24 sm:py-32 px-5 sm:px-8 lg:px-12 hairline-top"
+>
+  <div class="max-w-7xl mx-auto">
+    <!-- Section Header -->
+    <div
+      data-reveal
+      class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-12 border-b border-ink/10"
+    >
+      <div class="space-y-3">
+        <p class="font-mono text-xs uppercase tracking-[0.22em] text-gold">
+          02 / Original R&amp;D &amp; Lab
+        </p>
+        <h2 class="font-display text-4xl sm:text-6xl lg:text-7xl font-semibold tracking-[-0.035em] leading-[0.98] text-ink">
+          My next best{' '}
+          <span class="font-serif italic font-normal text-gold-bright">Inventions</span>
+        </h2>
+      </div>
+      <div class="space-y-2 max-w-md">
+        <p class="text-sm sm:text-base text-ash leading-relaxed">
+          Beyond crafting websites, I invent original syntax architectures,
+          developer concepts, and practical engineering tools from scratch.
+        </p>
+        <p class="font-mono text-[11px] uppercase tracking-[0.18em] text-muted">
+          Hover or tap any invention title to replay the GSAP decode sequence.
+        </p>
+      </div>
+    </div>
+
+    <!-- Auto-Stylized Animated Invention Entries (sourced from src/data/inventions.ts) -->
+    <div class="mt-12 sm:mt-16 space-y-10 sm:space-y-12">
+      {inventions.map((item, idx) => {
+        const tokens = parseStylizedText(item.statement);
+        const isFlagship = idx === 0;
+
+        return (
+          <article
+            id={`invention-${item.id}`}
+            data-invention-card
+            class:list={[
+              'rounded-2xl p-6 sm:p-10 lg:p-12 transition-colors duration-300',
+              isFlagship ? 'obsidian-panel-gold' : 'obsidian-panel',
+            ]}
+          >
+            <!-- Meta Top Row -->
+            <div class="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-ink/10 font-mono text-[11px] uppercase tracking-[0.2em]">
+              <div class="flex items-center gap-3">
+                <span class="text-gold">{item.index}</span>
+                <span class="text-ink/20">/</span>
+                <span class="text-ash">{item.codename}</span>
+              </div>
+              <div class="flex items-center gap-3 text-muted">
+                <span>{item.origin}</span>
+                <span class="text-ink/20">·</span>
+                <span class="text-gold-bright">{item.status}</span>
+              </div>
+            </div>
+
+            <!-- Main Two-Column Content -->
+            <div class="mt-8 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+              <!-- Left Column: Scramble Title + Auto-Stylized Statement + CTA -->
+              <div class:list={[item.syntaxPreview ? 'lg:col-span-7' : 'lg:col-span-12', 'space-y-6']}>
+                <div>
+                  <button
+                    type="button"
+                    data-scramble
+                    data-scramble-text={item.title}
+                    title="Click or hover to replay decode animation"
+                    class="text-left font-display text-3xl sm:text-5xl font-semibold tracking-[-0.03em] text-ink hover:text-gold-bright transition-colors duration-250 cursor-pointer"
+                  >
+                    {item.title}
+                  </button>
+                </div>
+
+                <!-- Auto-Stylized Animated Statement -->
+                <p class="text-xl sm:text-2xl lg:text-[1.65rem] leading-[1.45] text-ink/90 font-normal tracking-[-0.01em]">
+                  {tokens.map((token) => {
+                    if (token.kind === 'gold') {
+                      return (
+                        <span data-auto-token class="auto-style-gold">
+                          {token.text}
+                        </span>
+                      );
+                    }
+                    if (token.kind === 'italic') {
+                      return (
+                        <span data-auto-token class="auto-style-italic">
+                          {token.text}
+                        </span>
+                      );
+                    }
+                    if (token.kind === 'code') {
+                      return (
+                        <code data-auto-token class="auto-style-code">
+                          {token.text}
+                        </code>
+                      );
+                    }
+                    return <span data-auto-token>{token.text}</span>;
+                  })}
+                </p>
+
+                <p class="text-sm sm:text-base text-ash leading-relaxed max-w-2xl">
+                  {item.details}
+                </p>
+
+                <!-- Tags + Request a Demo CTA -->
+                <div class="pt-3 flex flex-wrap items-center justify-between gap-6">
+                  <ul class="flex flex-wrap gap-2" aria-label={`${item.title} tags`}>
+                    {item.tags.map((tag) => (
+                      <li class="font-mono text-[11px] uppercase tracking-[0.14em] text-ash px-3 py-1 rounded-full border border-ink/12 bg-obsidian/70">
+                        {tag}
+                      </li>
+                    ))}
+                  </ul>
+
+                  {item.hasDemoRequest && (
+                    <button
+                      type="button"
+                      id={`demo-btn-${item.id}`}
+                      data-demo-trigger={item.title}
+                      data-magnetic
+                      class="inline-flex items-center gap-3 px-6 py-3.5 rounded-full bg-gold text-obsidian hover:bg-gold-bright font-mono text-xs font-semibold uppercase tracking-[0.16em] transition-colors duration-250 cursor-pointer shrink-0"
+                    >
+                      <span>{item.demoCtaLabel ?? 'Request a Demo'}</span>
+                      <span aria-hidden="true">↗</span>
+                    </button>
+                  )}
+                </div>
+              </div>
+
+              <!-- Right Column: Syntax Preview Window (clean flex rows, zero pre-indentation shift) -->
+              {item.syntaxPreview && (
+                <div class="lg:col-span-5">
+                  <div
+                    data-clip-reveal
+                    class="rounded-xl border border-gold/25 bg-obsidian/95 overflow-hidden shadow-2xl"
+                  >
+                    <div class="px-4 py-3 border-b border-ink/10 flex items-center justify-between gap-2 bg-surface/80">
+                      <div class="flex items-center gap-2 font-mono text-[11px] text-ash truncate">
+                        <span class="w-2 h-2 rounded-full bg-gold/70 shrink-0" aria-hidden="true"></span>
+                        <span class="truncate">{item.syntaxPreview.filename}</span>
+                      </div>
+                      <span class="font-mono text-[10px] uppercase tracking-[0.16em] text-gold shrink-0">
+                        {item.syntaxPreview.languageLabel}
+                      </span>
+                    </div>
+
+                    <div
+                      role="region"
+                      aria-label={`${item.title} syntax preview`}
+                      class="p-4 sm:p-5 overflow-x-auto font-mono text-xs sm:text-[13px] leading-6 text-ink/90 space-y-0.5"
+                    >
+                      {item.syntaxPreview.lines.map((line, lineIdx) => (
+                        <div data-code-line class="flex items-baseline gap-4 min-w-max">
+                          <span class="w-5 shrink-0 select-none text-muted/65 text-right text-[11px]">
+                            {String(lineIdx + 1).padStart(2, '0')}
+                          </span>
+                          <code
+                            class:list={[
+                              'whitespace-pre',
+                              line.trim().startsWith('#')
+                                ? 'text-muted italic'
+                                : line.trim().startsWith('@') || line.trim().startsWith('poly ')
+                                  ? 'text-gold-bright font-medium'
+                                  : 'text-ink/90',
+                            ]}
+                          >
+                            {line || ' '}
+                          </code>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              )}
+            </div>
+          </article>
+        );
+      })}
+    </div>
+  </div>
+</section>

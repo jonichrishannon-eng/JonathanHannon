@@ -1,0 +1,32 @@
+---
+const tickerItems = [
+  'ASTRO ARCHITECTURE',
+  'TYPESCRIPT STRICT',
+  'TAILWIND CSS V4',
+  'GSAP CHOREOGRAPHY',
+  '.POLY / .POLM SYNTAX',
+  'IT APPRENTICESHIP',
+  '60FPS MOBILE ENGINE',
+  'PIDEA VISION',
+];
+---
+
+<div
+  aria-hidden="true"
+  class="relative w-full py-5 border-y border-ink/10 bg-surface/65 overflow-hidden select-none"
+>
+  <div data-marquee-track class="marquee-track items-center">
+    {[0, 1].map(() => (
+      <div class="flex items-center shrink-0">
+        {tickerItems.map((item) => (
+          <div class="flex items-center shrink-0">
+            <span class="font-display text-sm sm:text-base font-medium tracking-[0.2em] uppercase text-ash px-6 sm:px-8">
+              {item}
+            </span>
+            <span class="text-gold text-xs" aria-hidden="true">✦</span>
+          </div>
+        ))}
+      </div>
+    ))}
+  </div>
+</div>

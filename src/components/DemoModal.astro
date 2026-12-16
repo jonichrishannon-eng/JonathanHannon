@@ -1,0 +1,221 @@
+---
+import { contactConfig } from '../data/contact';
+---
+
+<div
+  id="demoModalBackdrop"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="demoModalTitle"
+  aria-hidden="true"
+  class="fixed inset-0 z-[70] hidden items-center justify-center p-4 sm:p-6 bg-obsidian/82 backdrop-blur-md opacity-0"
+>
+  <div
+    id="demoModalCard"
+    class="relative w-full max-w-lg obsidian-panel-gold rounded-2xl p-6 sm:p-8 text-ink shadow-2xl"
+  >
+    <!-- Close Button -->
+    <button
+      type="button"
+      id="demoModalClose"
+      aria-label="Close demo request modal"
+      class="absolute top-5 right-5 w-9 h-9 rounded-full border border-ink/15 bg-obsidian/80 text-ash hover:text-gold-bright hover:border-gold/50 inline-flex items-center justify-center transition-colors cursor-pointer"
+    >
+      <span aria-hidden="true" class="text-lg leading-none">&times;</span>
+    </button>
+
+    <!-- Header -->
+    <div class="pr-10 space-y-2.5 pb-6 border-b border-ink/10">
+      <p class="font-mono text-[11px] uppercase tracking-[0.22em] text-gold">
+        Demo &amp; Direct Contact
+      </p>
+      <h2
+        id="demoModalTitle"
+        class="font-display text-2xl sm:text-3xl font-semibold tracking-[-0.025em] text-ink"
+      >
+        {contactConfig.demoHeadline}
+      </h2>
+      <p class="font-mono text-xs text-gold-bright">
+        Topic: <span id="demoModalTopic">.poly / .polm Syntax</span>
+      </p>
+      <p class="text-sm text-ash leading-relaxed pt-1">
+        {contactConfig.demoSubtitle}
+      </p>
+    </div>
+
+    <!-- contact info here — edit src/data/contact.ts to update every channel below automatically -->
+    <div class="mt-6 space-y-3" data-demo-channels>
+      {contactConfig.channels.map((channel) => (
+        <div
+          data-modal-stagger
+          class="rounded-xl border border-ink/12 bg-obsidian/85 p-4 flex items-center justify-between gap-4 hover:border-gold/35 transition-colors"
+        >
+          <div class="min-w-0">
+            <p class="font-mono text-[10px] uppercase tracking-[0.2em] text-gold">
+              {channel.label}
+            </p>
+            {channel.href ? (
+              <a
+                href={channel.href}
+                target={channel.href.startsWith('http') ? '_blank' : undefined}
+                rel={channel.href.startsWith('http') ? 'noopener noreferrer' : undefined}
+                class="block font-mono text-sm text-ink hover:text-gold-bright truncate mt-1 transition-colors"
+              >
+                {channel.value}
+              </a>
+            ) : (
+              <p class="font-mono text-sm text-ink/90 truncate mt-1">
+                {channel.value}
+              </p>
+            )}
+            {channel.note && (
+              <p class="text-xs text-muted mt-1">{channel.note}</p>
+            )}
+          </div>
+
+          {channel.copyable ? (
+            <button
+              type="button"
+              data-copy-value={channel.value}
+              class="shrink-0 px-3 py-1.5 rounded-lg border border-ink/15 bg-surface text-ash hover:text-gold-bright hover:border-gold/40 font-mono text-[11px] uppercase tracking-[0.14em] transition-colors cursor-pointer"
+            >
+              Copy
+            </button>
+          ) : channel.href ? (
+            <a
+              href={channel.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="shrink-0 px-3 py-1.5 rounded-lg border border-ink/15 bg-surface text-ash hover:text-gold-bright hover:border-gold/40 font-mono text-[11px] uppercase tracking-[0.14em] transition-colors"
+            >
+              Open ↗
+            </a>
+          ) : null}
+        </div>
+      ))}
+    </div>
+
+    <div class="mt-6 pt-4 border-t border-ink/10 flex items-center justify-between gap-4 font-mono text-[10px] uppercase tracking-[0.18em] text-muted">
+      <span>Jonathan Hannon · CCC / PIDEA</span>
+      <span>Press ESC to close</span>
+    </div>
+  </div>
+</div>
+
+<script>
+  import { gsap } from 'gsap';
+
+  const backdrop = document.getElementById('demoModalBackdrop');
+  const card = document.getElementById('demoModalCard');
+  const closeBtn = document.getElementById('demoModalClose');
+  const topicEl = document.getElementById('demoModalTopic');
+  const staggerItems = document.querySelectorAll<HTMLElement>('[data-modal-stagger]');
+
+  let lastTrigger: HTMLElement | null = null;
+  let isOpen = false;
+
+  const openModal = (topic: string, trigger?: HTMLElement | null) => {
+    if (!backdrop || !card) return;
+    lastTrigger = trigger ?? null;
+    isOpen = true;
+
+    if (topicEl) {
+      topicEl.textContent = topic || '.poly / .polm Syntax';
+    }
+
+    backdrop.classList.remove('hidden');
+    backdrop.classList.add('flex');
+    backdrop.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    gsap.killTweensOf([backdrop, card, staggerItems]);
+
+    if (reduceMotion) {
+      gsap.set(backdrop, { opacity: 1 });
+      gsap.set(card, { opacity: 1, scale: 1, y: 0 });
+      gsap.set(staggerItems, { opacity: 1, y: 0 });
+    } else {
+      gsap.to(backdrop, { opacity: 1, duration: 0.24, ease: 'power2.out' });
+      gsap.fromTo(
+        card,
+        { opacity: 0, scale: 0.95, y: 18 },
+        { opacity: 1, scale: 1, y: 0, duration: 0.34, ease: 'power3.out' }
+      );
+      gsap.fromTo(
+        staggerItems,
+        { opacity: 0, y: 12 },
+        { opacity: 1, y: 0, duration: 0.3, stagger: 0.05, delay: 0.08, ease: 'power2.out' }
+      );
+    }
+
+    closeBtn?.focus();
+  };
+
+  const closeModal = () => {
+    if (!backdrop || !card || !isOpen) return;
+    isOpen = false;
+    backdrop.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    gsap.killTweensOf([backdrop, card]);
+
+    const finishClose = () => {
+      backdrop.classList.add('hidden');
+      backdrop.classList.remove('flex');
+      lastTrigger?.focus();
+    };
+
+    if (reduceMotion) {
+      gsap.set(backdrop, { opacity: 0 });
+      finishClose();
+    } else {
+      gsap.to(card, { opacity: 0, scale: 0.97, y: 10, duration: 0.18, ease: 'power2.in' });
+      gsap.to(backdrop, {
+        opacity: 0,
+        duration: 0.22,
+        ease: 'power2.in',
+        onComplete: finishClose,
+      });
+    }
+  };
+
+  // Bind all Request a Demo triggers across the page
+  document.querySelectorAll<HTMLElement>('[data-demo-trigger]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const topic = btn.dataset.demoTrigger ?? '.poly / .polm Syntax';
+      openModal(topic, btn);
+    });
+  });
+
+  closeBtn?.addEventListener('click', closeModal);
+
+  backdrop?.addEventListener('click', (e) => {
+    if (e.target === backdrop) closeModal();
+  });
+
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && isOpen) closeModal();
+  });
+
+  // Copy-to-clipboard micro-interaction
+  document.querySelectorAll<HTMLButtonElement>('[data-copy-value]').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const value = btn.dataset.copyValue ?? '';
+      if (!value) return;
+      try {
+        await navigator.clipboard.writeText(value);
+        const original = btn.textContent;
+        btn.textContent = 'Copied';
+        btn.classList.add('border-gold', 'text-gold-bright');
+        window.setTimeout(() => {
+          btn.textContent = original;
+          btn.classList.remove('border-gold', 'text-gold-bright');
+        }, 1600);
+      } catch {
+        btn.textContent = 'Select';
+      }
+    });
+  });
+</script>

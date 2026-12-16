@@ -1,0 +1,146 @@
+---
+import { Image } from 'astro:assets';
+import pideaImg from '../assets/pidea.jpg';
+
+const visionPillars = [
+  {
+    symbol: 'π',
+    title: 'Mathematical Rigor',
+    body: 'Progress that endures is built on verifiable logic, clean systems, and timeless structural truth — never hype.',
+  },
+  {
+    symbol: '✦',
+    title: 'Human Ingenuity',
+    body: 'The spark of an original idea exists to elevate human potential, turning bold concepts into tangible real-world breakthroughs.',
+  },
+  {
+    symbol: '◎',
+    title: 'Utopian Horizon',
+    body: 'PIDEA is my long-term vision for an organization dedicated to shaping a brighter, more harmonious future through responsible innovation.',
+  },
+];
+---
+
+<section
+  id="pidea"
+  class="relative w-full py-28 sm:py-36 px-5 sm:px-8 lg:px-12 hairline-top overflow-hidden"
+>
+  <!-- Subtle warm brushed-gold ambient radiance (static CSS gradient, zero animation jank) -->
+  <div
+    aria-hidden="true"
+    class="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[520px] h-[520px] rounded-full opacity-25"
+    style="background: radial-gradient(circle, rgba(200, 164, 93, 0.22) 0%, rgba(200, 164, 93, 0.04) 48%, transparent 72%);"
+  ></div>
+
+  <div class="max-w-7xl mx-auto relative z-10">
+    <!-- Section Index Bar -->
+    <div data-reveal class="flex flex-wrap items-center justify-between gap-4 pb-10 border-b border-gold/20">
+      <p class="font-mono text-xs uppercase tracking-[0.22em] text-gold">
+        04 / The PIDEA Vision
+      </p>
+      <p class="font-mono text-[11px] uppercase tracking-[0.18em] text-muted">
+        Future Organization · Dedicated Site Coming Upon Founding
+      </p>
+    </div>
+
+    <!-- Centerpiece Emblem + Vision Manifesto -->
+    <div class="mt-14 sm:mt-20 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+      <!-- Emblem Column -->
+      <div class="lg:col-span-5 flex flex-col items-center justify-center">
+        <div class="relative w-64 h-64 sm:w-80 sm:h-80 flex items-center justify-center">
+          <!-- Architectural Scrubbed Gold Outer Ring -->
+          <svg
+            data-pidea-ring
+            viewBox="0 0 320 320"
+            fill="none"
+            aria-hidden="true"
+            class="absolute inset-0 w-full h-full text-gold/45"
+          >
+            <circle cx="160" cy="160" r="154" stroke="currentColor" stroke-width="1" stroke-dasharray="4 8" />
+            <circle cx="160" cy="160" r="138" stroke="currentColor" stroke-width="0.75" opacity="0.55" />
+            <line x1="160" y1="2" x2="160" y2="16" stroke="#E4C686" stroke-width="1.5" />
+            <line x1="160" y1="304" x2="160" y2="318" stroke="#E4C686" stroke-width="1.5" />
+            <line x1="2" y1="160" x2="16" y2="160" stroke="#E4C686" stroke-width="1.5" />
+            <line x1="304" y1="160" x2="318" y2="160" stroke="#E4C686" stroke-width="1.5" />
+          </svg>
+
+          <!-- Clean White Medallion Preserving True Brushed-Gold Emblem Colors -->
+          <div
+            data-clip-reveal
+            class="relative w-48 h-48 sm:w-56 sm:h-56 rounded-full bg-[#fcfcfc] p-6 sm:p-7 border-2 border-gold/65 shadow-[0_24px_60px_-20px_rgba(200,164,93,0.3)] flex items-center justify-center overflow-hidden"
+          >
+            <Image
+              src={pideaImg}
+              alt="PIDEA Golden Pi-Bulb Emblem — Innovation is the Future"
+              widths={[240, 420]}
+              sizes="(max-width: 640px) 192px, 224px"
+              format="webp"
+              quality={90}
+              loading="lazy"
+              class="w-full h-full object-contain scale-[1.04]"
+            />
+          </div>
+        </div>
+
+        <p class="mt-6 font-mono text-[11px] uppercase tracking-[0.28em] text-gold-bright text-center">
+          π + Idea · Innovation is the Future
+        </p>
+      </div>
+
+      <!-- Manifesto Copy Column -->
+      <div class="lg:col-span-7 space-y-6">
+        <div data-reveal class="space-y-4">
+          <h2 class="font-display text-4xl sm:text-5xl lg:text-6xl font-semibold tracking-[-0.03em] leading-[1.02] text-ink">
+            A vision to turn the world into a{' '}
+            <span class="font-serif italic font-normal text-gold-bright">utopia.</span>
+          </h2>
+          <p class="text-base sm:text-lg text-ash leading-relaxed max-w-2xl">
+            While this website is primarily about me — my engineering craft, my IT
+            apprenticeship, and the inventions I am building today —{' '}
+            <strong class="text-ink font-medium">PIDEA</strong> represents the north star
+            guiding everything ahead.
+          </p>
+          <p class="text-sm sm:text-base text-ash/90 leading-relaxed max-w-2xl">
+            Conceived as a future organization fusing mathematical clarity (<span class="font-serif italic text-gold-bright">π</span>)
+            with fearless invention (<span class="font-serif italic text-gold-bright">Idea</span>),
+            PIDEA exists to design systems, technologies, and ideas that meaningfully move
+            humanity forward. Once officially founded, PIDEA will live on its own dedicated
+            flagship platform.
+          </p>
+        </div>
+
+        <div data-reveal class="pt-2">
+          <div class="inline-flex items-center gap-3 px-4 py-2.5 rounded-lg border border-gold/25 bg-surface/80 font-mono text-xs text-gold-bright">
+            <span aria-hidden="true">◇</span>
+            <span>Status: Vision &amp; Foundational R&amp;D — Dedicated PIDEA Website Planned</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Three Editorial Manifesto Pillars -->
+    <div
+      data-stagger-group
+      class="mt-16 sm:mt-20 grid grid-cols-1 md:grid-cols-3 gap-6"
+    >
+      {visionPillars.map((pillar) => (
+        <article
+          data-stagger-item
+          class="obsidian-panel-gold rounded-2xl p-7 sm:p-8 flex flex-col justify-between gap-5"
+        >
+          <span class="font-serif text-3xl text-gold-bright leading-none" aria-hidden="true">
+            {pillar.symbol}
+          </span>
+          <div class="space-y-2.5">
+            <h3 class="font-display text-xl font-semibold tracking-[-0.02em] text-ink">
+              {pillar.title}
+            </h3>
+            <p class="text-sm text-ash leading-relaxed">
+              {pillar.body}
+            </p>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

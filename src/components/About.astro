@@ -1,0 +1,135 @@
+---
+import { Image } from 'astro:assets';
+import portraitImg from '../assets/portrait.jpg';
+
+const profileSpecs = [
+  {
+    label: 'Current Path',
+    value: 'IT Apprenticeship',
+    detail: 'Hands-on enterprise IT & software foundations',
+  },
+  {
+    label: 'Primary Craft',
+    value: 'Web Engineering',
+    detail: 'Astro, TypeScript, Tailwind CSS & GSAP',
+  },
+  {
+    label: 'Mindset',
+    value: 'Inventor & Architect',
+    detail: 'Creator of .poly / .polm syntax & custom tools',
+  },
+  {
+    label: 'Long-Term Horizon',
+    value: 'Founding PIDEA',
+    detail: 'An organization aimed at a utopian future',
+  },
+];
+---
+
+<section
+  id="about"
+  class="relative w-full py-24 sm:py-32 px-5 sm:px-8 lg:px-12 hairline-top"
+>
+  <div class="max-w-7xl mx-auto">
+    <!-- Section Label -->
+    <div data-reveal class="flex items-center justify-between gap-4 pb-10 border-b border-ink/10">
+      <p class="font-mono text-xs uppercase tracking-[0.22em] text-gold">
+        03 / About Jonathan
+      </p>
+      <p class="font-mono text-[11px] uppercase tracking-[0.18em] text-muted">
+        Portrait · Discipline · Philosophy
+      </p>
+    </div>
+
+    <!-- Asymmetric Editorial 12-Column Composition -->
+    <div class="mt-12 sm:mt-16 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+      <!-- Left Column: Library Suit Portrait -->
+      <div class="lg:col-span-5">
+        <figure class="space-y-3">
+          <div
+            data-clip-reveal
+            class="relative aspect-[3/4] w-full max-w-md mx-auto lg:max-w-none rounded-xl overflow-hidden border border-ink/15 bg-surface shadow-2xl"
+          >
+            <div data-portrait-parallax class="w-full h-[110%] -mt-[5%]">
+              <Image
+                src={portraitImg}
+                alt="Jonathan Hannon wearing a tailored suit in an arched wooden library"
+                widths={[480, 760, 1080]}
+                sizes="(max-width: 1024px) 92vw, 40vw"
+                format="webp"
+                quality={86}
+                loading="lazy"
+                class="w-full h-full object-cover object-top"
+              />
+            </div>
+            <!-- Subtle dark vignette tying portrait edges into obsidian -->
+            <div
+              aria-hidden="true"
+              class="pointer-events-none absolute inset-0 bg-gradient-to-t from-obsidian/50 via-transparent to-obsidian/15"
+            ></div>
+          </div>
+          <figcaption class="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.2em] text-muted max-w-md mx-auto lg:max-w-none px-1">
+            <span>Fig. 01 — Jonathan Hannon</span>
+            <span class="text-gold/80">Precision &amp; Curiosity</span>
+          </figcaption>
+        </figure>
+      </div>
+
+      <!-- Right Column: Authentic Story & Spec Ledger -->
+      <div class="lg:col-span-7 space-y-8">
+        <div data-reveal class="space-y-4">
+          <h2 class="font-display text-3xl sm:text-5xl font-semibold tracking-[-0.03em] leading-[1.04] text-ink">
+            IT apprentice by day,
+            <br />
+            <span class="font-serif italic font-normal text-gold-bright">
+              web craftsman &amp; inventor
+            </span>{' '}
+            every hour after.
+          </h2>
+        </div>
+
+        <div data-reveal class="space-y-5 text-base sm:text-lg text-ash leading-relaxed max-w-2xl">
+          <p>
+            I'm <strong class="text-ink font-medium">Jonathan Hannon</strong> — currently
+            completing my <strong class="text-ink font-medium">IT apprenticeship</strong> while
+            pushing the boundaries of what modern websites and original developer tools can feel like.
+          </p>
+          <p>
+            I refuse generic, sluggish templates. Whether I'm architecting a zero-bloat
+            Astro site with choreographed 60fps GSAP motion, fixing real hardware-to-Windows
+            integration bottlenecks, or inventing fresh language syntax like
+            <span class="font-mono text-gold-bright">.poly / .polm</span>, I obsess over clarity,
+            mathematical discipline, and craft that holds up on every screen.
+          </p>
+          <p class="text-ash/90">
+            Everything I build today is also sharpening the foundation for my biggest
+            long-term ambition: founding <span class="text-gold-bright font-medium">PIDEA</span>.
+          </p>
+        </div>
+
+        <!-- Architectural Specification Ledger -->
+        <dl
+          data-stagger-group
+          class="grid grid-cols-1 sm:grid-cols-2 border-t border-ink/10 pt-2"
+        >
+          {profileSpecs.map((spec) => (
+            <div
+              data-stagger-item
+              class="py-5 sm:pr-6 border-b border-ink/10 space-y-1.5"
+            >
+              <dt class="font-mono text-[10px] uppercase tracking-[0.22em] text-gold">
+                {spec.label}
+              </dt>
+              <dd class="font-display text-lg font-semibold text-ink tracking-[-0.015em]">
+                {spec.value}
+              </dd>
+              <dd class="text-xs text-muted leading-relaxed">
+                {spec.detail}
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>

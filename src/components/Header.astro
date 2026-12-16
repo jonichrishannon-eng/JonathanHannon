@@ -1,175 +1,180 @@
 ---
-import { Image } from "astro:assets";
-import signatureImg from "../assets/signature.jpg";
+import SignatureSvg from './SignatureSvg.astro';
+
+const navLinks = [
+  { index: '01', label: 'Craft', href: '#craft' },
+  { index: '02', label: 'Inventions', href: '#inventions' },
+  { index: '03', label: 'About', href: '#about' },
+  { index: '04', label: 'PIDEA', href: '#pidea' },
+  { index: '05', label: 'Contact', href: '#contact' },
+];
 ---
 
 <header
-  id="mainHeader"
-  class="fixed top-0 left-0 w-full z-50 transition-all duration-500 ease-in-out py-6 px-6 lg:px-16 border-b border-transparent"
+  id="siteHeader"
+  class="fixed top-0 inset-x-0 z-50 transition-colors duration-300 border-b border-transparent"
 >
-  <div class="max-w-7xl mx-auto flex items-center justify-between">
-    <!-- Handwritten Signature Logo -->
+  <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 h-18 sm:h-20 flex items-center justify-between gap-6">
+    <!-- Vectorized Signature Mark -->
     <a
       href="#top"
-      class="relative group flex items-center select-none cursor-pointer"
+      id="navBrandLink"
+      class="group flex items-center gap-3 text-ink hover:text-gold-bright transition-colors duration-300"
+      aria-label="Jonathan Hannon — Back to top"
     >
-      <div
-        class="h-10 lg:h-12 w-auto overflow-hidden transition-all duration-300 group-hover:scale-105 group-hover:drop-shadow-[0_0_8px_rgba(0,240,255,0.6)]"
-      >
-        <Image
-          src={signatureImg}
-          alt="J. Hannon Signature"
-          class="h-full w-auto object-contain filter invert brightness-125 mix-blend-screen scale-110 origin-left"
-        />
-      </div>
+      <SignatureSvg class="h-10 sm:h-11 w-auto" />
     </a>
 
-    <!-- Navigation Links (Hidden on Mobile) -->
-    <nav
-      class="hidden md:flex items-center space-x-8 font-outfit text-sm tracking-widest text-cyber-gray uppercase"
-    >
-      <a
-        href="#top"
-        class="hover:text-cyber-blue transition-colors duration-300 font-medium"
-        >Home</a
-      >
-      <a
-        href="#about"
-        class="hover:text-cyber-blue transition-colors duration-300 font-medium"
-        >About</a
-      >
-      <a
-        href="#pidea"
-        class="hover:text-cyber-blue transition-colors duration-300 font-semibold text-cyber-gold tracking-widest text-cyber-glow"
-        >PIDEA</a
-      >
-      <a
-        href="#contact"
-        class="hover:text-cyber-blue transition-colors duration-300 font-medium"
-        >Contact</a
-      >
+    <!-- Desktop Architectural Navigation -->
+    <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-7 lg:gap-9">
+      {navLinks.map((link) => (
+        <a
+          href={link.href}
+          class="group flex items-baseline gap-1.5 text-xs font-mono uppercase tracking-[0.16em] text-ash hover:text-ink transition-colors duration-200"
+        >
+          <span class="text-[10px] text-muted group-hover:text-gold transition-colors duration-200">
+            {link.index}
+          </span>
+          <span>{link.label}</span>
+        </a>
+      ))}
     </nav>
 
-    <!-- Call to Action Button -->
-    <div class="hidden md:block">
-      <a
-        href="#contact"
-        class="relative font-outfit text-xs tracking-widest uppercase text-cyber-blue px-6 py-3 border border-cyber-blue/30 rounded-full overflow-hidden group transition-all duration-300 hover:border-cyber-blue hover:text-cyber-dark inline-block"
+    <!-- Desktop CTA -->
+    <div class="hidden md:flex items-center gap-3">
+      <button
+        type="button"
+        id="headerDemoBtn"
+        data-demo-trigger=".poly / .polm & Live Walkthrough"
+        data-magnetic
+        class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-gold/40 bg-gold/10 text-gold-bright hover:bg-gold hover:text-obsidian font-mono text-[11px] uppercase tracking-[0.16em] transition-colors duration-250 cursor-pointer"
       >
-        <span
-          class="absolute inset-0 w-full h-full bg-cyber-blue transform scale-x-0 group-hover:scale-x-100 transition-transform duration-500 origin-left z-0"
-        ></span>
-        <span class="relative z-10 transition-colors duration-300"
-          >Collaborate</span
-        >
-      </a>
+        <span>Request a Demo</span>
+        <span aria-hidden="true">↗</span>
+      </button>
     </div>
 
-    <!-- Mobile Menu Button -->
+    <!-- Mobile Menu Toggle -->
     <button
-      id="mobileMenuBtn"
-      aria-label="Toggle Menu"
-      class="md:hidden text-cyber-blue focus:outline-none flex flex-col justify-between w-6 h-4 group"
+      type="button"
+      id="mobileNavToggle"
+      aria-label="Open navigation menu"
+      aria-expanded="false"
+      aria-controls="mobileNavDrawer"
+      class="md:hidden relative z-50 inline-flex items-center justify-center w-11 h-11 rounded-full border border-ink/15 bg-surface/90 text-ink active:scale-95 transition-transform"
     >
-      <span
-        class="w-full h-0.5 bg-cyber-blue rounded transition-transform duration-300 origin-top-left group-hover:translate-x-1"
-      ></span>
-      <span
-        class="w-full h-0.5 bg-cyber-blue rounded transition-opacity duration-300"
-      ></span>
-      <span
-        class="w-full h-0.5 bg-cyber-blue rounded transition-transform duration-300 origin-bottom-left group-hover:translate-x-1"
-      ></span>
+      <span class="sr-only">Toggle Menu</span>
+      <span class="flex flex-col gap-1.5 w-5" id="hamburgerBars">
+        <span class="block h-[1.5px] w-full bg-ink transition-transform duration-300 origin-center"></span>
+        <span class="block h-[1.5px] w-3.5 ml-auto bg-gold-bright transition-transform duration-300 origin-center"></span>
+      </span>
     </button>
   </div>
 
-  <!-- Mobile Dropdown Navigation Drawer -->
-  <div
-    id="mobileMenu"
-    class="md:hidden fixed top-0 left-0 w-full h-screen bg-cyber-darker/98 z-40 transform translate-x-full transition-transform duration-500 ease-in-out flex flex-col justify-center items-center space-y-8 font-outfit text-xl uppercase tracking-widest"
-  >
-    <a
-      href="#top"
-      class="mobile-nav-link text-cyber-gray hover:text-cyber-blue transition-colors duration-300"
-      >Home</a
-    >
-    <a
-      href="#about"
-      class="mobile-nav-link text-cyber-gray hover:text-cyber-blue transition-colors duration-300"
-      >About</a
-    >
-    <a
-      href="#pidea"
-      class="mobile-nav-link text-cyber-gold text-cyber-glow hover:text-cyber-blue transition-colors duration-300"
-      >PIDEA</a
-    >
-    <a
-      href="#contact"
-      class="mobile-nav-link text-cyber-gray hover:text-cyber-blue transition-colors duration-300"
-      >Contact</a
-    >
-    <a
-      href="#contact"
-      class="px-8 py-3 border border-cyber-blue text-cyber-blue rounded-full hover:bg-cyber-blue hover:text-cyber-dark transition-all duration-300"
-      >Collaborate</a
-    >
+  <!-- GPU-Composited Scroll Progress Hairline -->
+  <div class="w-full h-[1px] bg-ink/8 overflow-hidden" aria-hidden="true">
+    <div
+      id="scrollProgressBar"
+      class="h-full w-full bg-gradient-to-r from-gold-deep via-gold to-gold-bright origin-left scale-x-0"
+    ></div>
   </div>
 </header>
 
-<script>
-  const header = document.getElementById("mainHeader");
-  const mobileBtn = document.getElementById("mobileMenuBtn");
-  const mobileMenu = document.getElementById("mobileMenu");
-  const mobileLinks = document.querySelectorAll(".mobile-nav-link");
+<!-- Mobile Full-Screen GSAP Drawer -->
+<div
+  id="mobileNavDrawer"
+  aria-hidden="true"
+  class="md:hidden fixed inset-0 z-40 bg-obsidian/98 pointer-events-none opacity-0 flex flex-col justify-between px-6 pt-28 pb-10"
+>
+  <nav aria-label="Mobile navigation" class="flex flex-col divide-y divide-ink/10 border-y border-ink/10">
+    {navLinks.map((link) => (
+      <a
+        href={link.href}
+        data-mobile-nav-item
+        class="py-5 flex items-baseline justify-between group"
+      >
+        <span class="font-display text-3xl font-medium tracking-tight text-ink group-active:text-gold-bright transition-colors">
+          {link.label}
+        </span>
+        <span class="font-mono text-xs text-gold tracking-widest">{link.index}</span>
+      </a>
+    ))}
+  </nav>
 
-  // Change Header background on scroll
-  window.addEventListener("scroll", () => {
-    if (header) {
-      if (window.scrollY > 20) {
-        header.classList.remove("py-6");
-        header.classList.add(
-          "py-4",
-          "bg-cyber-dark/80",
-          "backdrop-blur-md",
-          "border-cyber-blue/10",
-        );
-      } else {
-        header.classList.remove(
-          "py-4",
-          "bg-cyber-dark/80",
-          "backdrop-blur-md",
-          "border-cyber-blue/10",
-        );
-        header.classList.add("py-6");
-      }
+  <div class="space-y-4" data-mobile-nav-item>
+    <button
+      type="button"
+      id="mobileDemoBtn"
+      data-demo-trigger=".poly / .polm & Live Walkthrough"
+      class="w-full py-4 rounded-xl bg-gold text-obsidian font-mono text-xs font-semibold uppercase tracking-[0.18em] active:scale-[0.98] transition-transform"
+    >
+      Request a Demo ↗
+    </button>
+    <p class="font-mono text-[11px] uppercase tracking-[0.18em] text-muted text-center">
+      Jonathan Hannon · Web Engineer &amp; Inventor
+    </p>
+  </div>
+</div>
+
+<script>
+  import { gsap } from 'gsap';
+
+  const header = document.getElementById('siteHeader');
+  const toggleBtn = document.getElementById('mobileNavToggle');
+  const drawer = document.getElementById('mobileNavDrawer');
+  const bars = document.getElementById('hamburgerBars');
+  const drawerItems = document.querySelectorAll<HTMLElement>('[data-mobile-nav-item]');
+
+  let isOpen = false;
+
+  // Lightweight scroll state class toggle (passive listener, zero layout thrash)
+  const updateHeaderChrome = () => {
+    if (!header) return;
+    const scrolled = window.scrollY > 24;
+    header.classList.toggle('bg-obsidian/88', scrolled);
+    header.classList.toggle('backdrop-blur-md', scrolled);
+    header.classList.toggle('border-ink/10', scrolled);
+  };
+  updateHeaderChrome();
+  window.addEventListener('scroll', updateHeaderChrome, { passive: true });
+
+  const setDrawerState = (open: boolean) => {
+    if (!drawer || !toggleBtn || !bars) return;
+    isOpen = open;
+    toggleBtn.setAttribute('aria-expanded', String(open));
+    drawer.setAttribute('aria-hidden', String(!open));
+    document.body.style.overflow = open ? 'hidden' : '';
+
+    const barSpans = bars.querySelectorAll('span');
+    if (barSpans.length === 2) {
+      barSpans[0].style.transform = open ? 'translateY(3.75px) rotate(45deg)' : '';
+      barSpans[1].style.transform = open ? 'translateY(-3.75px) rotate(-45deg)' : '';
+      barSpans[1].style.width = open ? '100%' : '';
     }
+
+    if (open) {
+      drawer.classList.remove('pointer-events-none');
+      gsap.killTweensOf([drawer, drawerItems]);
+      gsap.to(drawer, { opacity: 1, duration: 0.28, ease: 'power2.out' });
+      gsap.fromTo(
+        drawerItems,
+        { y: 20, opacity: 0 },
+        { y: 0, opacity: 1, duration: 0.4, stagger: 0.055, ease: 'power3.out' }
+      );
+    } else {
+      drawer.classList.add('pointer-events-none');
+      gsap.killTweensOf([drawer, drawerItems]);
+      gsap.to(drawer, { opacity: 0, duration: 0.22, ease: 'power2.in' });
+    }
+  };
+
+  toggleBtn?.addEventListener('click', () => setDrawerState(!isOpen));
+
+  drawer?.querySelectorAll('a, button').forEach((el) => {
+    el.addEventListener('click', () => setDrawerState(false));
   });
 
-  // Mobile menu toggle
-  if (mobileBtn && mobileMenu) {
-    mobileBtn.addEventListener("click", () => {
-      mobileMenu.classList.toggle("translate-x-full");
-      mobileBtn.classList.toggle("active");
-    });
-
-    mobileLinks.forEach((link) => {
-      link.addEventListener("click", () => {
-        mobileMenu.classList.add("translate-x-full");
-        mobileBtn.classList.remove("active");
-      });
-    });
-  }
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && isOpen) setDrawerState(false);
+  });
 </script>
-
-<style>
-  /* Cyber styling for active mobile button state */
-  #mobileMenuBtn.active span:nth-child(1) {
-    transform: rotate(45deg) translate(3px, 2px);
-  }
-  #mobileMenuBtn.active span:nth-child(2) {
-    opacity: 0;
-  }
-  #mobileMenuBtn.active span:nth-child(3) {
-    transform: rotate(-45deg) translate(3px, -2px);
-  }
-</style>

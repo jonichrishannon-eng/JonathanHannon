@@ -1,0 +1,84 @@
+---
+interface Props {
+  class?: string;
+  animate?: boolean;
+  label?: string;
+}
+
+const {
+  class: className = 'h-10 w-auto',
+  animate = false,
+  label = 'J. Hannon signature with lightbulb',
+} = Astro.props;
+---
+
+<svg
+  viewBox="0 0 360 190"
+  fill="none"
+  xmlns="http://www.w3.org/2000/svg"
+  class={className}
+  role="img"
+  aria-label={label}
+>
+  <!-- Handwritten "J" with upper curve and lower hook -->
+  <path
+    data-sig-path={animate ? '' : undefined}
+    d="M68 84 C54 66 56 36 86 32 C110 29 116 55 104 92 C92 128 74 166 42 172 C22 175 12 158 20 140 C26 126 44 125 56 138"
+    stroke="currentColor"
+    stroke-width="5.2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <!-- Period dot after J -->
+  <circle cx="80" cy="166" r="3" fill="currentColor" />
+
+  <!-- Crossbar from J into tall H stem, looping underneath "annon" -->
+  <path
+    data-sig-path={animate ? '' : undefined}
+    d="M72 112 L172 113 M192 40 C186 42 182 52 178 78 L166 154 C162 172 142 178 134 166 C126 154 146 146 178 148 L312 149"
+    stroke="currentColor"
+    stroke-width="5.2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+
+  <!-- Handwritten "annon" flowing into lightbulb base -->
+  <path
+    data-sig-path={animate ? '' : undefined}
+    d="M196 128 C184 120 176 132 180 140 C184 147 195 141 198 131 L197 142 M206 126 L207 142 M207 132 C211 124 221 124 223 132 L223 142 M234 126 L235 142 M235 132 C239 124 249 124 251 132 L251 142 M268 125 C258 125 256 142 267 142 C278 142 279 125 268 125 Z M284 126 L285 142 M285 132 C289 124 298 124 300 132 C301 141 312 142 315 129 L317 107"
+    stroke="currentColor"
+    stroke-width="4.4"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+
+  <!-- Lightbulb screw base & glass outline -->
+  <path
+    data-sig-path={animate ? '' : undefined}
+    d="M306 105 L327 105 M308 98 L325 98 M310 92 L323 92 M309 92 C296 86 293 66 303 56 C311 49 325 49 333 57 C342 66 339 86 325 92"
+    stroke="currentColor"
+    stroke-width="4"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+
+  <!-- Warm Gold Lightbulb Filament -->
+  <path
+    data-sig-ray={animate ? '' : undefined}
+    d="M312 90 L312 73 L317 77 L322 73 L322 90"
+    stroke="#E4C686"
+    stroke-width="3.2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+
+  <!-- Warm Gold Radiating Light Rays -->
+  <g stroke="#E4C686" stroke-width="3.4" stroke-linecap="round">
+    <path data-sig-ray={animate ? '' : undefined} d="M291 63 L276 57" />
+    <path data-sig-ray={animate ? '' : undefined} d="M297 50 L287 38" />
+    <path data-sig-ray={animate ? '' : undefined} d="M310 43 L307 28" />
+    <path data-sig-ray={animate ? '' : undefined} d="M324 43 L328 28" />
+    <path data-sig-ray={animate ? '' : undefined} d="M337 50 L349 39" />
+    <path data-sig-ray={animate ? '' : undefined} d="M344 63 L358 58" />
+  </g>
+</svg>

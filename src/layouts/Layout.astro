@@ -6,40 +6,63 @@ interface Props {
   description?: string;
 }
 
-const { 
-  title = "Jonathan Hannon | Creative, Inventive & Professional Portfolio", 
-  description = "Explore the creative portfolio and professional innovations of Jonathan Hannon. High-end GSAP animations, Tailwind CSS, and next-gen interface designs."
+const {
+  title = 'Jonathan Hannon — Web Engineer, IT Apprentice & Inventor',
+  description = 'Personal portfolio of Jonathan Hannon — creative web developer, IT apprentice, and inventor behind .poly/.polm syntax and the PIDEA vision. Engineered with Astro, TypeScript, Tailwind CSS, and GSAP.',
 } = Astro.props;
+
+const base = import.meta.env.BASE_URL.endsWith('/')
+  ? import.meta.env.BASE_URL
+  : `${import.meta.env.BASE_URL}/`;
 ---
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="dark">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#09090b" />
+    <link rel="icon" type="image/svg+xml" href={`${base}favicon.svg`} />
     <meta name="generator" content={Astro.generator} />
-    
-    <!-- SEO Optimization -->
+
+    <!-- SEO & OpenGraph -->
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
-    
-    <!-- Google Fonts Preloads -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+
+    <!-- Google Fonts: Space Grotesk, Instrument Serif, Plus Jakarta Sans, JetBrains Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@0,100..900;1,100..900&family=Outfit:wght@100..900&display=swap" rel="stylesheet" />
-
-    <!-- GreenSock GSAP Animation Engine CDN -->
-    <script is:inline src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-    <script is:inline src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
   </head>
-  <body class="bg-cyber-darker text-gray-100 antialiased min-h-screen selection:bg-cyber-blue selection:text-cyber-dark">
-    <!-- Main Content Layout -->
-    <main class="relative w-full min-h-screen flex flex-col">
+  <body class="bg-obsidian text-ink antialiased selection:bg-gold/30 selection:text-ink">
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:px-4 focus:py-2 focus:bg-gold focus:text-obsidian focus:font-mono focus:text-xs focus:uppercase focus:tracking-widest focus:rounded-md"
+    >
+      Skip to content
+    </a>
+
+    <main id="main-content" class="relative z-10 w-full flex flex-col">
       <slot />
     </main>
+
+    <script>
+      import { initMotionSystem } from '../scripts/motion';
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', () => initMotionSystem(), { once: true });
+      } else {
+        initMotionSystem();
+      }
+    </script>
   </body>
 </html>
