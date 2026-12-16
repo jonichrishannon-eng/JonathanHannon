@@ -17,7 +17,10 @@ import { parseStylizedText } from '../utils/stylizeText';
         <p class="font-mono text-xs uppercase tracking-[0.22em] text-gold">
           02 / Original R&amp;D &amp; Lab
         </p>
-        <h2 class="font-display text-4xl sm:text-6xl lg:text-7xl font-semibold tracking-[-0.035em] leading-[0.98] text-ink">
+        <h2
+          data-scrub-heading
+          class="font-display text-4xl sm:text-6xl lg:text-7xl font-semibold tracking-[-0.035em] leading-[0.98] text-ink"
+        >
           My next best{' '}
           <span class="font-serif italic font-normal text-gold-bright">Inventions</span>
         </h2>
@@ -28,7 +31,7 @@ import { parseStylizedText } from '../utils/stylizeText';
           developer concepts, and practical engineering tools from scratch.
         </p>
         <p class="font-mono text-[11px] uppercase tracking-[0.18em] text-muted">
-          Hover or tap any invention title to replay the GSAP decode sequence.
+          Hover or tap any invention title (or Decode button) to replay the GSAP decode sequence.
         </p>
       </div>
     </div>
@@ -43,6 +46,7 @@ import { parseStylizedText } from '../utils/stylizeText';
           <article
             id={`invention-${item.id}`}
             data-invention-card
+            data-spotlight
             class:list={[
               'rounded-2xl p-6 sm:p-10 lg:p-12 transition-colors duration-300',
               isFlagship ? 'obsidian-panel-gold' : 'obsidian-panel',
@@ -66,15 +70,24 @@ import { parseStylizedText } from '../utils/stylizeText';
             <div class="mt-8 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
               <!-- Left Column: Scramble Title + Auto-Stylized Statement + CTA -->
               <div class:list={[item.syntaxPreview ? 'lg:col-span-7' : 'lg:col-span-12', 'space-y-6']}>
-                <div>
+                <div class="flex flex-wrap items-center gap-4">
                   <button
                     type="button"
                     data-scramble
+                    data-scramble-id={item.id}
                     data-scramble-text={item.title}
                     title="Click or hover to replay decode animation"
                     class="text-left font-display text-3xl sm:text-5xl font-semibold tracking-[-0.03em] text-ink hover:text-gold-bright transition-colors duration-250 cursor-pointer"
                   >
                     {item.title}
+                  </button>
+                  <button
+                    type="button"
+                    data-scramble-trigger={item.id}
+                    class="px-2.5 py-1 rounded border border-gold/30 bg-gold/10 text-gold-bright hover:bg-gold hover:text-obsidian font-mono text-[10px] uppercase tracking-[0.16em] transition-colors cursor-pointer"
+                    title="Replay GSAP scramble/decode effect"
+                  >
+                    ↻ Decode
                   </button>
                 </div>
 
@@ -135,16 +148,17 @@ import { parseStylizedText } from '../utils/stylizeText';
                 </div>
               </div>
 
-              <!-- Right Column: Syntax Preview Window (clean flex rows, zero pre-indentation shift) -->
+              <!-- Right Column: Syntax Preview Window (clean flex rows + subtle 3D desktop tilt) -->
               {item.syntaxPreview && (
                 <div class="lg:col-span-5">
                   <div
                     data-clip-reveal
+                    data-tilt-card
                     class="rounded-xl border border-gold/25 bg-obsidian/95 overflow-hidden shadow-2xl"
                   >
                     <div class="px-4 py-3 border-b border-ink/10 flex items-center justify-between gap-2 bg-surface/80">
                       <div class="flex items-center gap-2 font-mono text-[11px] text-ash truncate">
-                        <span class="w-2 h-2 rounded-full bg-gold/70 shrink-0" aria-hidden="true"></span>
+                        <span class="w-2 h-2 rounded-full bg-gold/80 shrink-0" aria-hidden="true"></span>
                         <span class="truncate">{item.syntaxPreview.filename}</span>
                       </div>
                       <span class="font-mono text-[10px] uppercase tracking-[0.16em] text-gold shrink-0">
@@ -157,25 +171,29 @@ import { parseStylizedText } from '../utils/stylizeText';
                       aria-label={`${item.title} syntax preview`}
                       class="p-4 sm:p-5 overflow-x-auto font-mono text-xs sm:text-[13px] leading-6 text-ink/90 space-y-0.5"
                     >
-                      {item.syntaxPreview.lines.map((line, lineIdx) => (
-                        <div data-code-line class="flex items-baseline gap-4 min-w-max">
-                          <span class="w-5 shrink-0 select-none text-muted/65 text-right text-[11px]">
-                            {String(lineIdx + 1).padStart(2, '0')}
-                          </span>
-                          <code
-                            class:list={[
-                              'whitespace-pre',
-                              line.trim().startsWith('#')
-                                ? 'text-muted italic'
-                                : line.trim().startsWith('@') || line.trim().startsWith('poly ')
-                                  ? 'text-gold-bright font-medium'
-                                  : 'text-ink/90',
-                            ]}
-                          >
-                            {line || ' '}
-                          </code>
-                        </div>
-                      ))}
+                      {item.syntaxPreview.lines.map((line, lineIdx) => {
+                        const isLast = lineIdx === item.syntaxPreview!.lines.length - 1;
+                        return (
+                          <div data-code-line class="flex items-baseline gap-4 min-w-max">
+                            <span class="w-5 shrink-0 select-none text-muted/65 text-right text-[11px]">
+                              {String(lineIdx + 1).padStart(2, '0')}
+                            </span>
+                            <code
+                              class:list={[
+                                'whitespace-pre',
+                                line.trim().startsWith('#')
+                                  ? 'text-muted italic'
+                                  : line.trim().startsWith('@') || line.trim().startsWith('poly ')
+                                    ? 'text-gold-bright font-medium'
+                                    : 'text-ink/90',
+                              ]}
+                            >
+                              {line || ' '}
+                              {isLast && <span class="code-caret" aria-hidden="true"></span>}
+                            </code>
+                          </div>
+                        );
+                      })}
                     </div>
                   </div>
                 </div>

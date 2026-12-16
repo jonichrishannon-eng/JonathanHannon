@@ -38,10 +38,10 @@ import SignatureSvg from './SignatureSvg.astro';
 
     <!-- Oversized Masked Kinetic Display Headline -->
     <h1 class="font-display font-semibold text-ink tracking-[-0.038em] leading-[0.95] text-[clamp(2.75rem,8.4vw,7.4rem)]">
-      <span class="reveal-mask">
+      <span class="reveal-mask" data-hero-drift="left">
         <span data-hero-line class="reveal-line">Crafting</span>
       </span>
-      <span class="reveal-mask">
+      <span class="reveal-mask" data-hero-drift="right">
         <span data-hero-line class="reveal-line">
           <span class="font-serif italic font-normal text-gold-bright tracking-[-0.01em] pr-2 sm:pr-4">
             high-precision
@@ -49,7 +49,7 @@ import SignatureSvg from './SignatureSvg.astro';
           websites
         </span>
       </span>
-      <span class="reveal-mask">
+      <span class="reveal-mask" data-hero-drift="up">
         <span data-hero-line class="reveal-line text-ink/90">
           &amp; original inventions.
         </span>
@@ -112,10 +112,21 @@ import SignatureSvg from './SignatureSvg.astro';
     data-hero-meta
     class="max-w-7xl mx-auto w-full pt-6 border-t border-ink/10 flex flex-wrap items-center justify-between gap-4 font-mono text-[11px] uppercase tracking-[0.18em] text-muted"
   >
-    <div class="flex flex-wrap items-center gap-x-6 gap-y-2">
+    <div class="flex flex-wrap items-center gap-x-5 gap-y-2">
       <span>Stack: <strong class="text-ash font-medium">Astro · TS · Tailwind · GSAP</strong></span>
       <span class="hidden sm:inline text-ink/20">|</span>
-      <span>Motion: <strong class="text-gold font-medium">60fps GPU-Locked</strong></span>
+      <span>Engine: <strong class="text-gold font-medium">60fps GPU-Accelerated</strong></span>
+      <span class="hidden sm:inline text-ink/20">|</span>
+      <button
+        type="button"
+        id="heroMotionToggle"
+        data-motion-toggle
+        aria-pressed="true"
+        class="inline-flex items-center gap-2 text-ash hover:text-gold-bright transition-colors cursor-pointer"
+      >
+        <span data-motion-dot class="w-1.5 h-1.5 rounded-full bg-gold-bright" aria-hidden="true"></span>
+        <span data-motion-label>Motion: Full</span>
+      </button>
     </div>
     <a
       href="#craft"

@@ -28,7 +28,7 @@ export const capabilities: CapabilityPillar[] = [
   {
     index: '02',
     title: '60fps GSAP Choreography',
-    metric: 'GPU LOCKED',
+    metric: '60FPS GPU',
     description:
       'Editorial motion systems built with GSAP and ScrollTrigger using strictly GPU-composited transforms, adaptive mobile matchMedia rules, and reduced-motion accessibility.',
     stack: ['GSAP 3', 'ScrollTrigger', 'SVG Motion', 'Responsive UX'],

@@ -57,7 +57,7 @@ import { contactConfig } from '../data/contact';
 
       <!-- Direct Contact Channels Ledger -->
       <!-- contact info here — update channels in src/data/contact.ts -->
-      <div data-stagger-group class="lg:col-span-5 obsidian-panel rounded-2xl p-6 sm:p-8 space-y-5">
+      <div data-stagger-group data-spotlight class="lg:col-span-5 obsidian-panel rounded-2xl p-6 sm:p-8 space-y-5">
         <p class="font-mono text-[11px] uppercase tracking-[0.2em] text-gold pb-3 border-b border-ink/10">
           Direct Channels
         </p>
@@ -91,10 +91,11 @@ import { contactConfig } from '../data/contact';
     <div class="mt-20 pt-8 border-t border-ink/10 flex flex-col sm:flex-row items-center justify-between gap-6">
       <a
         href="#top"
+        data-footer-sig
         class="text-ink hover:text-gold-bright transition-colors duration-300"
         aria-label="Back to top"
       >
-        <SignatureSvg class="h-10 w-auto" />
+        <SignatureSvg animate class="h-11 w-auto" />
       </a>
 
       <div class="flex flex-wrap items-center justify-center sm:justify-end gap-x-6 gap-y-2 font-mono text-[11px] uppercase tracking-[0.16em] text-muted">

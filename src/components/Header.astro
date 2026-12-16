@@ -40,8 +40,20 @@ const navLinks = [
       ))}
     </nav>
 
-    <!-- Desktop CTA -->
-    <div class="hidden md:flex items-center gap-3">
+    <!-- Desktop CTA + Live Motion Toggle -->
+    <div class="hidden md:flex items-center gap-2.5">
+      <button
+        type="button"
+        id="headerMotionToggle"
+        data-motion-toggle
+        aria-pressed="true"
+        title="Toggle full GSAP animations (overrides Windows/OS reduced motion)"
+        class="inline-flex items-center gap-2 px-3 py-2 rounded-full border border-ink/15 bg-surface/80 text-ash hover:text-ink hover:border-gold/45 font-mono text-[10px] uppercase tracking-[0.15em] transition-colors duration-200 cursor-pointer"
+      >
+        <span data-motion-dot class="w-1.5 h-1.5 rounded-full bg-gold-bright transition-colors" aria-hidden="true"></span>
+        <span data-motion-label>Motion: Full</span>
+      </button>
+
       <button
         type="button"
         id="headerDemoBtn"
@@ -101,7 +113,17 @@ const navLinks = [
     ))}
   </nav>
 
-  <div class="space-y-4" data-mobile-nav-item>
+  <div class="space-y-3" data-mobile-nav-item>
+    <button
+      type="button"
+      id="mobileMotionToggle"
+      data-motion-toggle
+      aria-pressed="true"
+      class="w-full py-3 rounded-xl border border-ink/15 bg-surface text-ash font-mono text-xs uppercase tracking-[0.16em] inline-flex items-center justify-center gap-2.5"
+    >
+      <span data-motion-dot class="w-2 h-2 rounded-full bg-gold-bright" aria-hidden="true"></span>
+      <span data-motion-label>Motion: Full</span>
+    </button>
     <button
       type="button"
       id="mobileDemoBtn"

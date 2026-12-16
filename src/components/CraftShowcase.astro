@@ -16,7 +16,10 @@ import { capabilities, selectedWork } from '../data/work';
         <p class="font-mono text-xs uppercase tracking-[0.22em] text-gold">
           01 / Craft &amp; Capabilities
         </p>
-        <h2 class="font-display text-3xl sm:text-5xl lg:text-6xl font-semibold tracking-[-0.03em] leading-[1.02] text-ink">
+        <h2
+          data-scrub-heading
+          class="font-display text-3xl sm:text-5xl lg:text-6xl font-semibold tracking-[-0.03em] leading-[1.02] text-ink"
+        >
           Built like software,{' '}
           <span class="font-serif italic font-normal text-gold-bright">felt</span>{' '}like art.
         </h2>
@@ -36,6 +39,7 @@ import { capabilities, selectedWork } from '../data/work';
       {capabilities.map((cap) => (
         <article
           data-stagger-item
+          data-spotlight
           class="py-8 md:py-10 md:px-6 lg:first:pl-0 lg:last:pr-0 flex flex-col justify-between gap-6 group hover:bg-surface/40 transition-colors duration-300"
         >
           <div class="space-y-4">
